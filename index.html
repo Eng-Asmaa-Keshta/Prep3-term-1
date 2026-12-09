@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICT Prep 3 Quiz Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Arabic quiz game for Egyptian third-year preparatory ICT, term 1. Solo or room play with lives and score, lesson, unit and comprehensive levels, model answers and PDF export.">
+<style>
+:root{--bg:linear-gradient(160deg,#0a1224,#0f2547 55%,#0b1a33);--cd:#ffffff14;--cb:#ffffff2e;--tx:#f5f3ff;--mut:#93c5fd;--ex:#3b82f633;--ext:#dbeafe;--op:#ffffff12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:light){:root{--bg:linear-gradient(160deg,#e8f0fe,#dbeafe 55%,#eff6ff);--cd:#ffffffb8;--cb:#fff;--tx:#1e1b3a;--mut:#1d4ed8;--ex:#dbeafe;--ext:#1e3a8a;--op:#ffffffd9}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg) fixed;color:var(--tx);font-family:Cairo,system-ui,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));overflow-x:hidden;min-height:100vh}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:fl 9s ease-in-out infinite alternate}
+.b1{width:300px;height:300px;background:#2563eb;top:-80px;right:-80px}.b2{width:260px;height:260px;background:#0ea5e9;bottom:60px;left:-90px;animation-delay:-4s}
+#app{position:relative;z-index:1;max-width:640px;margin:auto;padding:14px}
+.cd{background:var(--cd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--cb);border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 12px 40px #0003;animation:in .5s both}
+.cd h2{margin:0 0 8px;font-weight:900}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:40px 18px 30px;border:0;background:linear-gradient(120deg,#1e3a8a,#2563eb,#0ea5e9,#1e3a8a);background-size:300% 300%;animation:in .5s both,bg 8s linear infinite}
+.hero h1{margin:6px 0 10px;font-size:30px;font-weight:900;text-shadow:0 4px 18px #0005}
+.hero p{margin:6px 0;line-height:1.8;font-size:15px}.sm{opacity:.9;font-weight:700;letter-spacing:1px}
+.logo{font-size:78px;line-height:1;filter:drop-shadow(0 8px 14px #0006);animation:bob 2.4s ease-in-out infinite}
+.fl{position:absolute;font-size:30px;opacity:.7;animation:bob 3s ease-in-out infinite}
+.f1{top:14px;right:18px}.f2{top:60px;left:16px;animation-delay:-1s}.f3{bottom:20px;right:30px;animation-delay:-2s}
+.stars{font-size:40px;margin:4px 0;color:#7dd3fc;letter-spacing:4px;filter:drop-shadow(0 4px 10px #0005)}
+.wa{display:inline-flex;gap:7px;align-items:center;direction:ltr;background:#fff;color:#16a34a;border-radius:30px;padding:7px 16px;font-weight:900;text-decoration:none;box-shadow:0 6px 18px #0004}
+.wa svg,footer svg{width:18px;height:18px;fill:currentColor}
+.b{border:0;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-radius:16px;padding:12px 18px;font:800 15px Cairo,sans-serif;cursor:pointer;margin:5px 3px;box-shadow:0 8px 20px #2563eb66;transition:transform .15s,box-shadow .15s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:scale(.96)}
+.b.g{background:linear-gradient(135deg,#0d9488,#14b8a6);box-shadow:0 8px 20px #14b8a666}
+.b.r{background:linear-gradient(135deg,#475569,#334155);box-shadow:0 8px 20px #33415566}
+.b.w{background:#fff;color:#1d4ed8;box-shadow:0 8px 24px #0004}
+.big{font-size:19px;padding:15px 30px;margin-top:14px;animation:pulse 1.8s infinite}
+input,select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--cb);background:var(--op);color:var(--tx);font:700 15px Cairo,sans-serif;margin:6px 0;outline:0}
+input:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #60a5fa55}
+select option,select optgroup{color:#1e1b3a}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.pill{background:var(--cd);backdrop-filter:blur(12px);border:1px solid var(--cb);border-radius:30px;padding:5px 13px;font-weight:800;font-size:14px}
+.xt{cursor:pointer;color:inherit;font:800 14px Cairo,sans-serif}.how{background:#ffffff24;border-radius:18px;padding:12px 14px;margin:14px 0 4px;text-align:right;line-height:1.9;font-size:14px}.ded{font-family:"IBM Plex Sans Arabic",Cairo,sans-serif;text-align:center;color:#fff;padding:38px 22px 26px;background:linear-gradient(165deg,#0a1830,#11315f);border:1px solid #3b82f666;box-shadow:0 20px 50px #02081855,inset 0 1px 0 #ffffff1f}
+.ded .ring{width:86px;height:86px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;color:#bae6fd;border:1.5px solid #7dd3fc99;background:radial-gradient(circle,#2563eb40,#ffffff0a)}
+.ded .dl{font-size:14px;font-weight:500;letter-spacing:.5px;color:#93c5fd}
+.ded h1{margin:6px 0 14px;font-size:30px;font-weight:700;line-height:1.4;color:#fff}
+.ded .rule{width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,#1d4ed8,#38bdf8);margin:0 auto 14px}
+.ded .role{margin:0 0 18px;font-size:15px;font-weight:500;line-height:2;color:#dbeafe}
+.ded .wa{background:transparent;color:#fff;border:1.5px solid #7dd3fc88;box-shadow:none;font-family:Cairo,sans-serif;font-weight:700}
+.ded .how{background:#ffffff0d;border:1px solid #ffffff1f;color:#dbeafe;font-size:13.5px;font-weight:400;line-height:2;margin:20px 0 6px;padding:14px 16px}
+.ded .how b{color:#7dd3fc;font-weight:700}
+.ded .st{font-size:17px;padding:13px 40px;margin-top:14px;font-family:Cairo,sans-serif}
+.hearts{font-size:18px;letter-spacing:2px}.code{font-size:20px;letter-spacing:5px;font-weight:900;color:var(--mut)}
+.pg{height:12px;background:var(--op);border-radius:12px;overflow:hidden;margin-bottom:14px;border:1px solid var(--cb)}
+.pg i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#2563eb,#38bdf8);transition:width .6s}
+.qc{border-top:5px solid #3b82f6}
+.q{direction:ltr;text-align:left;font-size:19px;font-weight:800;line-height:1.55;margin:12px 0}
+.o{display:flex;align-items:center;gap:12px;width:100%;direction:ltr;text-align:left;margin:9px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--cb);background:var(--op);color:var(--tx);font:700 16px Cairo,sans-serif;cursor:pointer;transition:transform .15s,background .2s}
+.o:hover:not(:disabled){transform:translateX(5px);background:#3b82f633}
+.o b{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-size:15px}
+.o.ok{background:#14b8a633;border-color:#14b8a6;box-shadow:0 0 22px #14b8a666;animation:pop .4s}
+.o.no{background:#64748b40;border-color:#94a3b8;box-shadow:0 0 18px #64748b66;animation:shake .4s}
+.o:disabled{cursor:default;color:var(--tx)}
+.ex{direction:ltr;text-align:left;background:var(--ex);color:var(--ext);border-inline-start:5px solid #3b82f6;border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.65;animation:in .4s both}
+.lb{font-size:13px;font-weight:700;line-height:1.9}
+.tag{display:inline-block;border-radius:30px;padding:3px 12px;font-size:12px;font-weight:800;color:#fff}
+footer{position:fixed;inset:auto 0 0 0;background:#0a1224f2;backdrop-filter:blur(10px);color:#fff;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:5px 12px;flex-wrap:wrap;font-size:12px;font-weight:700;text-align:center;z-index:5;border-top:2px solid transparent;border-image:linear-gradient(90deg,#1e3a8a,#2563eb,#38bdf8) 1}
+footer a{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#15803d,#16a34a);color:#fff;text-decoration:none;border-radius:20px;padding:4px 11px;font-weight:800;direction:ltr}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.cf i{position:absolute;top:-20px;width:10px;height:15px;border-radius:3px;animation:fall linear forwards}
+@keyframes fl{to{transform:translate(30px,40px) scale(1.15)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes bg{to{background-position:300% 0}}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #fff3}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media print{body{background:#fff;color:#000}.blob,.b,input,select,.cf{display:none}.cd{background:#fff;border:1px solid #ccc;box-shadow:none;backdrop-filter:none;break-inside:avoid;color:#000}.hero{color:#000;background:#fff}footer{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div id="app"></div>
+<footer><span>Eng. Asmaa Keshta · Certified AI Expert – NTI</span><a href="https://wa.me/201007243344" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-3.6-.9-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>01007243344</a></footer>
+<script>
+// ===== إعداد الغرف: ضعي رابط Firebase Realtime Database هنا (مثال: https://اسم-مشروعك-default-rtdb.firebaseio.com) =====
+var DB='';
+var LN=['Computational Thinking','AI Algorithms','Strings & Lists','Functions','try & except','AI Prediction','AI & IP Rights','Dangerous Games','Deepfake'];
+// [درس, نوع(t/m/e), سؤال, الإجابة(رقم الاختيار أو نص النموذج), الشرح, الاختيارات]
+var T2=['True','False'];
+var BANK=[
+[0,'t','Pattern recognition helps us notice similarities between different problems.',0,'Pattern recognition = identifying similarities between problems to make solving easier.'],
+[0,'t','The int() function can convert the word "five" into 5 without errors.',1,'int("five") causes a ValueError; int() only converts digit text such as "5".'],
+[0,'m','Which symbol calculates the remainder of a division in Python?',1,'% gives the remainder. If num % 2 == 0 the number is even.',['Percentage','Remainder of division','Repeated multiplication']],
+[0,'e','Define computational thinking and list its four steps.','Computational thinking = an organized way of thinking that helps us solve problems like a computer. Steps: Decomposition, Pattern Recognition, Abstraction, Algorithm Design.','Break it down, compare, simplify, then order the steps.'],
+[1,'t','The oval shape in a flowchart is used for mathematical operations.',1,'Oval = start and end. Rectangle = mathematical operations.'],
+[1,'m','Which type of algorithm repeats an operation several times?',2,'Iterative (loop) algorithms repeat, e.g. print Hello 5 times.',['Sequential','Conditional','Iterative']],
+[1,'m','What is deep learning?',1,'Deep learning is advanced machine learning that uses neural networks to simulate the human brain.',['A simple sorting algorithm','Advanced machine learning using neural networks','A programming language']],
+[1,'e','Mention the 5 types of algorithms with an example for each.','Sequential (enter a name, print Hello), Conditional (positive or negative), Iterative (print Hello 5 times), Search (find 10 in a list), Sort (sort numbers).','Order: sequential, conditional, iterative, search, sort.'],
+[2,'t','In text = "hello", text[1] returns the character "h".',1,'Index starts from 0, so text[1] is "e" and text[0] is "h".'],
+[2,'t','A list is mutable: elements can be added or removed.',0,'Lists are mutable; strings are immutable.'],
+[2,'m','Which function adds a new element to the end of a list?',1,'append() adds to the end; remove() deletes an element.',['remove()','append()','len()']],
+[2,'e','Differentiate between a string and a list.','String: characters inside quotes, immutable. List: ordered values inside [ ], can hold different data types, mutable (add/remove/change).','String is fixed, list can change.'],
+[3,'t','Parameters are values that are returned by the function.',1,'Parameters are inputs written in the definition; return sends a value back.'],
+[3,'m','Which keyword is used to define a function in Python?',0,'def defines a function, e.g. def add_numbers(a, b):',['def','func','define']],
+[3,'m','What does return do inside a function?',1,'return sends the value back so it can be stored in a variable; print() only displays it.',['Only displays the result','Sends the value back to be stored','Defines the function']],
+[3,'e','Differentiate between parameter and argument.','Parameters (a, b) are inputs in the function definition. Arguments (3, 5) are the values passed when calling it: add_numbers(3, 5).','Parameter = definition, argument = call.'],
+[4,'t','try and except are used to make the program stop when an error occurs.',1,'They prevent the program from stopping and show a suitable message instead.'],
+[4,'m','Which error occurs when dividing by zero?',1,'Division by zero raises ZeroDivisionError; text instead of a number raises ValueError.',['ValueError','ZeroDivisionError','NameError']],
+[4,'m','Why do we use while True with try and except?',1,'To keep asking until a valid value is entered; break exits the loop.',['To run the code once','To ask again until the input is valid','To speed up the program']],
+[4,'e','How do we handle invalid user input in Python?','Put the risky code in try, handle the error in except and show a message. Use while True with break to ask again until the input is valid.','try = attempt, except = catch.'],
+[5,'t','In y = w * x + b, the value b is the grade when x = 0.',0,'b (bias) is the starting grade when study hours = 0.'],
+[5,'m','In y = 10 * x + 40, what is y when x = 2?',1,'10 * 2 + 40 = 60.',['40','60','80']],
+[5,'t','A calculator is an example of an artificial intelligence model.',1,'A calculator is traditional programming: fixed rules, no learning.'],
+[5,'e','Explain the linear model y = w * x + b.','x = input (study hours), y = predicted grade, w = change in grade for each extra hour, b = starting grade when x = 0. Example: y = 10x + 40.','w = slope per hour, b = start.'],
+[6,'t','Most AI applications require a minimum age of about 13.',0,'Age requirement is one of the 3 key points in the Terms of Service.'],
+[6,'m','Which of these should you avoid sharing with AI tools?',1,'Avoid personal information (name, phone, school, address), family secrets, private photos and passwords.',['A general question','Your home address','A math idea']],
+[6,'m','How many sources are in the Three Sources Rule?',1,'Source 1: AI, Source 2: trusted website, Source 3: book or expert.',['2','3','4']],
+[6,'e','How should you document the use of AI?','State that AI was used (e.g. ChatGPT was used to obtain this information) in the margin or sources section, and check information to avoid plagiarism.','Say it, check it.'],
+[7,'t','Loot Boxes in games resemble legal gambling.',0,'Loot Boxes, Pay to Win and Dark Patterns are dangerous practices.'],
+[7,'m','Which apps are parental-control tools?',0,'Family Link (Google) and Screen Time (Apple).',['Family Link and Screen Time','Word and Excel','Paint and Notepad']],
+[7,'t','All electronic games have only positive effects.',1,'Some games contain violence, Dark Patterns and may cause isolation.'],
+[7,'e','Mention global measures to protect children from harmful games.','Limit playing to 1 hour on weekends (max 3 hours a week), no playing at school, ban Loot Boxes, ban Pay to Win games.','Time, school, loot boxes, pay to win.'],
+[8,'t','The Discriminator in GANs detects whether data is real or fake.',0,'Generator creates fake data; Discriminator detects it.'],
+[8,'m','What does GANs stand for?',0,'Generative Adversarial Networks.',['Generative Adversarial Networks','General AI Networks','Graphic Animation Nodes']],
+[8,'m','Which may indicate a fake video?',1,'Unnatural eye and lip movement is a sign of Deepfake.',['Voice matches the lips','Unnatural eye and lip movement','Consistent lighting']],
+[8,'e','How can we protect ourselves from Deepfake?','Do not believe everything online, check the source, use detection tools (Deepware Scanner, Sensity AI), ask specialists, and never share harmful content.','Doubt, check, tools, experts.']
+];
+var S={sc:'cover',name:'',scope:'l0',room:'',qs:[],i:0,score:0,lives:3,ans:[],fb:0},poll;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('ictg')||'{}'))}catch(e){}
+var RS=S.sc=='game'&&S.qs&&S.qs.length&&S.i<S.qs.length;S.sc='cover';
+function sv(){try{localStorage.setItem('ictg',JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function items(sc){var t=sc[0],n=+sc.slice(1);if(t=='l')return BANK.filter(function(x){return x[0]==n});if(t=='u')return BANK.filter(function(x){return n==1?x[0]<5:x[0]>=5});return BANK.slice((n-1)*6,n*6)}
+function opts(x){return x[1]=='t'?T2:x[5]}
+function rq(m,p,b){if(!DB)return Promise.reject();return fetch(DB+'/rooms/'+S.room+'/'+p+'.json',{method:m,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()})}
+function key(n){return n.replace(/[.$#\[\]\/]/g,'_')}
+function push(){if(S.room&&DB)rq('PUT','p/'+key(S.name),{n:S.name,s:S.score,l:S.lives,i:S.i,d:S.sc=='res'?1:0}).catch(function(){})}
+function lb(){var e=document.getElementById('lb');if(!S.room||!e)return;if(!DB){e.textContent='Rooms need a Firebase database';return}rq('GET','p').then(function(p){var a=Object.values(p||{}).sort(function(a,b){return b.s-a.s});e.innerHTML=a.map(function(x,i){return (['🥇','🥈','🥉'][i]||'🎮')+' '+esc(x.n)+' ★'+x.s+' 💙'+x.l+(x.d?' ✅':'')}).join(' · ')}).catch(function(){})}
+function go(sc){S.sc=sc;sv();R();push()}
+function msg(t){var e=document.getElementById('msg');if(e)e.textContent=t}
+function quit(){S.last=S.room;S.room='';go('menu')}
+function begin(room){
+var nm=document.getElementById('nm').value.trim()||S.name||'Player';S.name=nm;
+var sc=document.getElementById('sc').value;
+if(!room){S.room='';S.scope=sc;start();return}
+if(!DB){msg('Rooms need a Firebase database. Use Play Solo for now.');return}
+if(room=='new'){S.room=Math.random().toString(36).slice(2,7).toUpperCase();S.scope=sc;rq('PUT','cfg',{sc:sc}).then(start).catch(function(){S.room='';msg('Could not reach the room server.')});return}
+var c=document.getElementById('cd').value.trim().toUpperCase();if(!c){msg('Enter the room code first.');return}
+S.room=c;rq('GET','cfg').then(function(g){if(!g){S.room='';msg('Room not found.');return}S.scope=g.sc;start()}).catch(function(){S.room='';msg('Could not reach the room server.')})}
+function start(){S.qs=items(S.scope).map(function(x){return BANK.indexOf(x)});S.i=0;S.score=0;S.lives=3;S.ans=[];S.fb=0;go('game')}
+function pick(c){var x=BANK[S.qs[S.i]],ok=c==x[3];S.ans[S.i]={c:c,ok:ok};S.fb=1;if(ok)S.score+=10;else S.lives--;sv();R();push()}
+function selfg(ok){S.ans[S.i]={c:null,ok:ok};S.fb=1;if(ok)S.score+=10;else S.lives--;sv();R();push()}
+function nxt(){S.fb=0;S.i++;if(S.lives<=0||S.i>=S.qs.length){go('res');return}sv();R();push()}
+function rev(){S.fb=2;sv();R()}
+function menuOpts(){var h='<optgroup label="Lessons">';LN.forEach(function(n,i){h+='<option value="l'+i+'">Lesson '+(i+1)+' · '+n+'</option>'});h+='</optgroup><optgroup label="Units"><option value="u1">Unit 1 (Lessons 1–5)</option><option value="u2">Unit 2 (Lessons 6–9)</option></optgroup><optgroup label="Comprehensive">';for(var g=1;g<=Math.ceil(BANK.length/6);g++)h+='<option value="g'+g+'">Governorate '+g+'</option>';return h+'</optgroup>'}
+function scopeName(){var t=S.scope[0],n=S.scope.slice(1);return t=='l'?'Lesson '+(+n+1):t=='u'?'Unit '+n:'Governorate '+n}
+var WA='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>';
+function R(){
+var a=document.getElementById('app'),h='';
+if(S.sc=='cover'){h='<div class="cd ded" dir="rtl"><div class="ring"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></div><div class="dl">إهداء من</div><h1>مهندسة / أسماء قشطه</h1><div class="rule"></div><p class="role">خبير الذكاء الاصطناعي المعتمد من<br>المعهد القومي للاتصالات وتكنولوجيا المعلومات</p><a class="wa" href="https://wa.me/201007243344">'+WA+'01007243344</a><div class="how"><b>📖 فكرة اللعبة:</b><br>• أسئلة من كتاب ICT تالتة إعدادي (ترم أول) بعد كل درس، وبعدها الوحدة، وبعدها الشامل (محافظات بالأرقام).<br>• اختار تلعب لوحدك أو اعمل غرفة وابعت الكود لزميلك.<br>• معاك 3 فرص 💙، وكل إجابة صح = 10 نقاط.<br>• في الآخر هتشوف إجاباتك مع الـ Model Answer والشرح، وتحفظها PDF وتبعتها على واتساب.</div><button class="b w st" onclick="go(\'menu\')">Start ▶</button>'+(RS?'<br><button class="b w" onclick="go(\'game\')">Continue my game'+(S.room?' (room '+S.room+')':'')+' ↩</button>':'')+'</div>'}
+else if(S.sc=='menu'){h='<div class="cd"><h2>Choose how to play</h2><input id="nm" placeholder="Your name" value="'+esc(S.name)+'"><select id="sc">'+menuOpts()+'</select><button class="b g" onclick="begin()">Play Solo</button><button class="b" onclick="begin(\'new\')">Create Room</button><input id="cd" placeholder="Room code" value="'+esc(S.last||'')+'"><button class="b r" onclick="begin(\'join\')">Join Room</button><p id="msg" style="color:var(--mut);font-weight:700;min-height:22px"></p>'+(DB?'':'<p style="font-size:12px;opacity:.8">Rooms need a free Firebase database (see setup note).</p>')+'</div>'}
+else if(S.sc=='game'){var x=BANK[S.qs[S.i]],an=S.ans[S.i],o=opts(x);
+h='<div class="bar"><span class="pill hearts">'+'💙'.repeat(S.lives)+'🤍'.repeat(3-S.lives)+'</span><span class="pill">★ '+S.score+'</span><span class="pill">'+scopeName()+' · '+(S.i+1)+'/'+S.qs.length+'</span>'+(S.room?'<span class="pill code">'+S.room+'</span>':'')+'<button class="pill xt" onclick="quit()">✕ Exit</button></div><div class="pg"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div>'+(S.room?'<div class="cd lb" id="lb"></div>':'')+'<div class="cd qc"><span class="tag" style="background:linear-gradient(135deg,#2563eb,#0ea5e9)">'+esc(LN[x[0]])+'</span><p class="q">'+esc(x[2])+'</p>';
+if(x[1]=='e'){if(S.fb==0)h+='<button class="b" onclick="rev()">Reveal model answer</button>';else{h+='<div class="ex"><b>Model answer:</b> '+esc(x[3])+'</div>';if(S.fb==2)h+='<button class="b g" onclick="selfg(true)">I got it right</button><button class="b r" onclick="selfg(false)">I got it wrong</button>';else h+='<button class="b" onclick="nxt()">Next →</button>'}}
+else{o.forEach(function(t,i){var c='o';if(S.fb){if(i==x[3])c+=' ok';else if(an.c==i)c+=' no'}h+='<button class="'+c+'" '+(S.fb?'disabled':'onclick="pick('+i+')"')+'><b>'+(x[1]=='t'?['✓','✗'][i]:'ABCD'[i])+'</b>'+esc(t)+'</button>'});if(S.fb)h+='<div class="ex">'+esc(x[4])+'</div><button class="b" onclick="nxt()">Next →</button>'}
+h+='</div>'}
+else{var ok=S.ans.filter(function(a){return a&&a.ok}).length;h='<div class="cd hero"><div class="logo">'+(S.lives>0?'🏆':'🎯')+'</div><h1>'+(S.lives>0?'Well done!':'Out of lives')+'</h1><div class="stars">'+'★'.repeat(ok/S.qs.length>.8?3:ok/S.qs.length>.5?2:1)+'</div><p>'+scopeName()+' · Score ★ '+S.score+' · Correct '+ok+' of '+S.qs.length+'</p></div>'+(S.room?'<div class="cd lb" id="lb"></div>':'');
+S.qs.forEach(function(q,i){var x=BANK[q],an=S.ans[i],o=opts(x);h+='<div class="cd"><span class="tag" style="background:'+(an?(an.ok?'#14b8a6':'#64748b'):'#475569')+'">'+(an?(an.ok?'Correct':'Wrong'):'Not answered')+'</span><p class="q">'+(i+1)+') '+esc(x[2])+'</p>';
+if(x[1]=='e')h+='<div class="ex"><b>Model answer:</b> '+esc(x[3])+'<br><b>Explanation:</b> '+esc(x[4])+'</div>';
+else h+='<div class="q" style="font-size:15px">Your answer: '+(an&&an.c!=null?esc(o[an.c]):'—')+'<br>Correct answer: '+esc(o[x[3]])+'</div><div class="ex"><b>Explanation:</b> '+esc(x[4])+'</div>';h+='</div>'});
+h+='<div class="cd"><button class="b" onclick="window.print()">Save as PDF</button><a class="b g" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/201007243344?text='+encodeURIComponent('I am '+S.name+' - '+scopeName()+' - Score '+S.score+' (PDF with my answers attached)')+'">Send via WhatsApp</a><button class="b r" onclick="S.room=\'\';go(\'menu\')">Menu</button></div>'}
+a.innerHTML=h;if(S.sc=='res'&&S.lives>0)conf();if(S.room)lb()}
+function conf(){var c=['#1d4ed8','#38bdf8','#e0f2fe','#2563eb','#0ea5e9'],h='';for(var i=0;i<45;i++)h+='<i style="left:'+Math.random()*100+'%;background:'+c[i%5]+';animation-delay:'+Math.random()*1.5+'s;animation-duration:'+(2+Math.random()*2)+'s"></i>';var d=document.createElement('div');d.className='cf';d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},5000)}
+R();
+setInterval(function(){if(S.room&&(S.sc=='game'||S.sc=='res'))lb()},3000);
+</script>
+</body>
+</html>
